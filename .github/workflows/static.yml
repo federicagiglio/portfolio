@@ -36,7 +36,7 @@ jobs:
       - name: Drop large client media from the Pages build
         # 3000px contact-sheet photos load from raw.githubusercontent.com instead,
         # keeping the Pages artifact well under its size limit.
-        run: rm -rf vintage-voice-gallery/full
+        run: rm -rf vintage-voice-gallery/full vintage-voice-deliverables/files/*.tif
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

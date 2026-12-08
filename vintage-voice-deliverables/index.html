@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="robots" content="noindex,nofollow,noarchive,noimageindex" />
+<title>Vintage Voice × Federica Giglio — Final deliverables</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --accent:#E62317; --ink:#0a0a0a; --paper:#fff; --grey:#6b6b6b;
+    --rule:rgba(10,10,10,.12); --rule-soft:rgba(10,10,10,.06);
+    --grotesk:'Geist','Neue Haas Grotesk','Helvetica Neue',sans-serif;
+    --serif:'EB Garamond',Garamond,'Times New Roman',serif;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html,body{margin:0;overflow-x:hidden;background:var(--paper);color:var(--ink);font-family:var(--grotesk);
+    -webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;letter-spacing:inherit;text-transform:inherit}
+  ::selection{background:var(--accent);color:#fff}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+  .lab{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase}
+  .g{color:var(--grey)} .r{color:var(--accent)} .sep{opacity:.3;margin:0 2px}
+
+  /* Top bar */
+  .ptop{position:sticky;top:0;z-index:20;background:var(--paper);display:grid;grid-template-columns:1fr auto 1fr;
+    align-items:center;gap:18px;margin:0 18px;padding:18px 6px 14px;border-bottom:1px solid var(--rule)}
+  .ptop > *{min-width:0}
+  .ptop-l{display:flex;gap:10px;align-items:center;white-space:nowrap}
+  .ptop-c{display:flex;gap:10px;align-items:baseline;color:#444;white-space:nowrap}
+  .ptop-c b{color:#000;font-weight:500}
+  .ptop-r{text-align:right;color:var(--grey)} .ptop-r b{color:var(--accent);font-weight:500}
+
+  /* Cover */
+  .cover{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;margin:0 18px;padding:56px 6px 40px;border-bottom:1px solid var(--rule);align-items:end}
+  .cover > *{min-width:0}
+  .tag{display:flex;gap:7px;align-items:center;color:var(--accent);letter-spacing:.08em}
+  .tag-num{background:var(--accent);color:#fff;padding:1px 6px;font-size:9.5px}
+  .client{font-weight:700;font-size:clamp(56px,10vw,150px);line-height:.84;letter-spacing:-.045em;margin:18px 0 0;text-transform:uppercase}
+  .credits{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:4px 28px;margin:22px 0 0}
+  .credits div{display:flex;flex-direction:column;gap:3px}
+  .credits dt{color:var(--grey)}
+  .credits dd{margin:0;font-family:var(--serif);font-size:19px;letter-spacing:0;text-transform:none;white-space:nowrap}
+  .cover-r{display:flex;flex-direction:column;gap:18px}
+  .body{font-size:14px;line-height:1.55;color:#1a1a1a;margin:0;max-width:52ch;text-wrap:pretty}
+  .spec{margin:0;display:grid;grid-template-columns:1fr 1fr;column-gap:18px;border-top:1px solid var(--rule-soft);color:#444}
+  .spec > div{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--rule-soft);white-space:nowrap}
+  .spec dt{color:var(--grey)} .spec dd{margin:0;color:#000;font-weight:500;text-align:right}
+
+  /* Sections */
+  section.block{display:grid;grid-template-columns:64px 1fr;gap:24px;margin:0 18px;padding:44px 6px;border-bottom:1px solid var(--rule)}
+  section.block > *{min-width:0}
+  .rail-in{position:sticky;top:90px;display:flex;gap:10px;writing-mode:vertical-rl;transform:rotate(180deg);align-items:center;justify-content:flex-end}
+  .rail-t{font-weight:700;font-size:30px;letter-spacing:-.02em;text-transform:uppercase;line-height:1;white-space:nowrap}
+  .rail-s{font-family:var(--serif);font-size:15px;white-space:nowrap;color:#222}
+
+  /* Hero images */
+  .heroes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 28px}
+  .hero{margin:0;display:flex;flex-direction:column;gap:12px}
+  .hero-img{position:relative;aspect-ratio:3/4;background:#f2f2f2;cursor:zoom-in;overflow:hidden}
+  .hero-img img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+  .hero-img:hover img{transform:scale(1.015)}
+  .hero-cap{display:flex;gap:10px;align-items:baseline;border-bottom:1px solid var(--rule-soft);padding-bottom:8px}
+  .hero-cap .num{color:var(--accent);font-weight:500}
+  .hero-cap .t{color:#000;font-weight:500}
+  .hero-cap .status{margin-left:auto;color:var(--accent)}
+  .tech{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:2px 22px;color:var(--grey);line-height:1.7}
+  .tech b{color:#000;font-weight:500}
+  .tech span{white-space:nowrap}
+  .tech .file{white-space:normal;overflow-wrap:anywhere}
+  .dl{display:flex;gap:8px;flex-wrap:wrap}
+  .sq{display:inline-flex;gap:8px;align-items:center;padding:10px 14px;border:1px solid var(--ink);transition:background .2s,color .2s,border-color .2s;white-space:nowrap}
+  .sq:hover{background:var(--ink);color:#fff}
+  .sq.fill{background:var(--ink);color:#fff}
+  .sq.fill:hover{background:var(--accent);border-color:var(--accent)}
+  .sq small{opacity:.6;font-size:9.5px}
+
+  /* Animations */
+  .anims{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 18px}
+  .anim{margin:0;display:flex;flex-direction:column;gap:10px}
+  .ph{position:relative;aspect-ratio:4/5;border:1px dashed rgba(10,10,10,.25);display:grid;place-items:center;
+    background:repeating-linear-gradient(135deg,transparent 0 10px,rgba(10,10,10,.035) 10px 11px)}
+  .ph span{background:var(--paper);padding:4px 8px;color:var(--grey)}
+  .anim .cap{display:flex;gap:8px;align-items:baseline;color:var(--grey)}
+  .anim .cap .num{color:#000;font-weight:500}
+  .anim .cap .status{margin-left:auto}
+
+  /* Usage */
+  .usage{margin:0;display:grid;grid-template-columns:180px 1fr;border-top:1px solid var(--rule-soft)}
+  .usage dt,.usage dd{padding:11px 0;border-bottom:1px solid var(--rule-soft);margin:0}
+  .usage dt{color:var(--grey)}
+  .usage dd{font-size:14px;line-height:1.5;color:#1a1a1a}
+  .notes{margin-top:26px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+  .note h3{margin:0 0 6px;font-weight:500;color:#000}
+  .note p{margin:0;font-size:13px;line-height:1.55;color:#333}
+
+  .bot{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;margin:0 18px;padding:12px 6px 18px;color:var(--grey);white-space:nowrap}
+  .bot-c{text-align:center} .bot-r{text-align:right}
+
+  /* Viewer */
+  .lb{position:fixed;inset:0;z-index:200;background:#000;display:none;align-items:center;justify-content:center;padding:56px 24px 24px}
+  .lb.open{display:flex}
+  .lb img{max-width:100%;max-height:100%;display:block}
+  .lbx{position:absolute;top:10px;left:10px;width:40px;height:40px;display:grid;place-items:center;font-size:22px;color:#fff;border:1px solid rgba(255,255,255,.35)}
+  .lbx:hover{background:var(--accent);border-color:var(--accent)}
+  .lbn{position:absolute;top:22px;left:64px;color:#9a9a9a}
+
+  @media (max-width:900px){
+    .ptop{grid-template-columns:1fr auto;margin:0 12px;padding:14px 0 12px}
+    .ptop-c{display:none}
+    .cover{grid-template-columns:1fr;gap:28px;margin:0 12px;padding:36px 0 28px}
+    .client{font-size:15.5vw}
+    .credits{grid-template-columns:1fr 1fr;gap:12px 18px}
+    section.block{grid-template-columns:1fr;gap:16px;margin:0 12px;padding:30px 0}
+    .rail-in{position:static;writing-mode:horizontal-tb;transform:none;justify-content:flex-start;align-items:baseline;flex-wrap:wrap}
+    .rail-t{font-size:26px}
+    .heroes{grid-template-columns:1fr;gap:40px}
+    .anims{grid-template-columns:1fr 1fr;gap:20px 10px}
+    .tech{grid-template-columns:1fr 1fr}
+    .tech .file{grid-column:1/-1}
+    .usage{grid-template-columns:1fr}
+    .usage dt{border-bottom:0;padding-bottom:0}
+    .notes{grid-template-columns:1fr}
+    .bot{grid-template-columns:1fr;gap:8px;margin:0 12px}
+    .bot-c,.bot-r{text-align:left}
+  }
+  @media (max-width:520px){ .spec{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+
+<header class="ptop lab">
+  <a class="ptop-l" href="../"><span class="r">●</span><span>Federica Giglio</span><span class="sep">/</span><span class="g">Deliverables</span></a>
+  <div class="ptop-c"><b>Vintage Voice</b><span class="sep">·</span><span>Final files</span><span class="sep">·</span><span>08.12.2026</span></div>
+  <div class="ptop-r"><b>2</b> of 6 delivered</div>
+</header>
+
+<section class="cover">
+  <div>
+    <div class="tag lab"><span class="tag-num">VV</span><span>Final deliverables</span></div>
+    <h1 class="client">Vintage Voice</h1>
+    <dl class="credits lab">
+      <div><dt>Photo + motion</dt><dd>Federica Giglio</dd></div>
+      <div><dt>Styling</dt><dd>Maya Angeles</dd></div>
+      <div><dt>Model</dt><dd>Dahlia Balsam</dd></div>
+      <div><dt>Assistant</dt><dd>Yiti Tsai</dd></div>
+    </dl>
+  </div>
+  <div class="cover-r">
+    <p class="body">The final retouched hero images, ready for print and web. Each image comes as a high-resolution TIFF for print and a web JPG for the website and social media. The four animated sequences will appear here as soon as they are finished.</p>
+    <dl class="spec lab">
+      <div><dt>Client</dt><dd>Vintage Voice</dd></div>
+      <div><dt>Reference</dt><dd>Est-001 Rev. 1</dd></div>
+      <div><dt>Delivered</dt><dd>08.12.2026</dd></div>
+      <div><dt>Files</dt><dd>2 of 6</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="block" id="heroes">
+  <div class="rail"><div class="rail-in"><span class="rail-t">Hero images</span><span class="rail-s"><i>Retouched</i> — 2 of 2 delivered.</span></div></div>
+  <div class="heroes" id="heroList"></div>
+</section>
+
+<section class="block" id="animations">
+  <div class="rail"><div class="rail-in"><span class="rail-t">Animations</span><span class="rail-s"><i>MP4</i> — 0 of 4, in progress.</span></div></div>
+  <div class="anims">
+    <figure class="anim"><div class="ph"><span class="lab">In progress</span></div><figcaption class="cap lab"><span class="num">03</span><span>Animation 01</span><span class="status">MP4</span></figcaption></figure>
+    <figure class="anim"><div class="ph"><span class="lab">In progress</span></div><figcaption class="cap lab"><span class="num">04</span><span>Animation 02</span><span class="status">MP4</span></figcaption></figure>
+    <figure class="anim"><div class="ph"><span class="lab">In progress</span></div><figcaption class="cap lab"><span class="num">05</span><span>Animation 03</span><span class="status">MP4</span></figcaption></figure>
+    <figure class="anim"><div class="ph"><span class="lab">In progress</span></div><figcaption class="cap lab"><span class="num">06</span><span>Animation 04</span><span class="status">MP4</span></figcaption></figure>
+  </div>
+</section>
+
+<section class="block" id="usage">
+  <div class="rail"><div class="rail-in"><span class="rail-t">Usage</span><span class="rail-s"><i>License</i> — summary.</span></div></div>
+  <div>
+    <dl class="usage">
+      <dt class="lab">Hero images</dt><dd>Print advertising in all print publications (full page), plus the client website and client-owned social media.</dd>
+      <dt class="lab">Animations</dt><dd>Client website and client-owned social media (organic). No broadcast, no out-of-home or billboard, no paid digital media.</dd>
+      <dt class="lab">Duration</dt><dd>Two years from date of first use; first use no later than 1 March 2027.</dd>
+      <dt class="lab">Region</dt><dd>United States.</dd>
+      <dt class="lab">Exclusivity</dt><dd>Exclusive to Vintage Voice for the apparel / retail category for the license term.</dd>
+      <dt class="lab">Credit</dt><dd>© 2027 Federica Giglio. All rights not specifically granted remain with the photographer.</dd>
+      <dt class="lab">AI</dt><dd>The images may not be used to train artificial intelligence or machine-learning systems.</dd>
+    </dl>
+    <div class="notes">
+      <div class="note"><h3 class="lab">For print</h3><p>Use the TIFF. It is 2700 × 3600 px — 9 × 12 in at 300 dpi — 16-bit, flattened, in the Display P3 colour space. Ask your printer to convert it to their CMYK profile.</p></div>
+      <div class="note"><h3 class="lab">For web &amp; social</h3><p>Use the web JPG: 2400 px on the long side, converted to sRGB so the colours look the same in every browser and app.</p></div>
+      <div class="note"><h3 class="lab">Questions</h3><p>The license terms in the signed estimate apply. For revisions or other sizes, contact Federica directly.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer class="bot lab">
+  <div><span class="r">●</span> Private · not for distribution</div>
+  <div class="bot-c">Vintage Voice × Federica Giglio</div>
+  <div class="bot-r">© 2027 Federica Giglio</div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <button class="lbx" id="lbX" aria-label="Close">✕</button>
+  <span class="lbn lab" id="lbN"></span>
+  <img id="lbImg" alt="">
+</div>
+
+<script>
+(() => {
+  // TIFFs are left out of the Pages build (size) and download straight from the repo.
+  const LOCAL = location.protocol === 'file:';
+  const RAW = LOCAL ? '' : 'https://raw.githubusercontent.com/federicagiglio/portfolio/main/vintage-voice-deliverables/';
+  const HEROES = [
+    { n: '01', look: 'Look 02', file: 'VintageVoice_FedericaGiglio_Look02', img: 'img/Look02.jpg', tifMB: 72.8, jpgMB: 1.1 },
+    { n: '02', look: 'Look 03', file: 'VintageVoice_FedericaGiglio_Look03', img: 'img/Look03.jpg', tifMB: 71.8, jpgMB: 1.0 },
+  ];
+  const list = document.getElementById('heroList');
+  HEROES.forEach(h => {
+    const f = document.createElement('figure'); f.className = 'hero';
+    f.innerHTML = `
+      <div class="hero-img" tabindex="0" role="button" aria-label="View ${h.look} larger"><img src="${h.img}" alt="Vintage Voice, ${h.look}, final retouched hero image" loading="lazy"></div>
+      <div class="hero-cap lab"><span class="num">${h.n}</span><span class="t">${h.look}</span><span class="g">Hero image</span><span class="status">● Delivered</span></div>
+      <div class="tech lab">
+        <span>Size <b>2700 × 3600 px</b></span><span>Print <b>9 × 12 in · 300 dpi</b></span><span>Depth <b>16-bit</b></span>
+        <span>Colour <b>Display P3</b></span><span>Layers <b>Flattened</b></span><span class="file">File <b>${h.file}.tif</b></span>
+      </div>
+      <div class="dl lab">
+        <a class="sq fill" href="${RAW}files/${h.file}.tif" download>Download TIFF ↓ <small>${h.tifMB} MB</small></a>
+        <a class="sq" href="files/${h.file}_web.jpg" download>Web JPG ↓ <small>${h.jpgMB} MB</small></a>
+      </div>`;
+    list.appendChild(f);
+  });
+
+  const lb = document.getElementById('lb'), img = document.getElementById('lbImg');
+  let opener = null;
+  function open(h, el) { opener = el; img.src = `files/${h.file}_web.jpg`; img.alt = `${h.look}, full view`; document.getElementById('lbN').textContent = `${h.n} · ${h.look}`; lb.classList.add('open'); document.body.style.overflow = 'hidden'; document.getElementById('lbX').focus(); }
+  function close() { lb.classList.remove('open'); document.body.style.overflow = ''; opener && opener.focus(); }
+  list.querySelectorAll('.hero-img').forEach((el, i) => {
+    el.onclick = () => open(HEROES[i], el);
+    el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(HEROES[i], el); } };
+  });
+  document.getElementById('lbX').onclick = close;
+  lb.onclick = e => { if (e.target === lb) close(); };
+  addEventListener('keydown', e => { if (e.key === 'Escape' && lb.classList.contains('open')) close(); });
+})();
+</script>
+</body>
+</html>
