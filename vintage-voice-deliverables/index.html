@@ -86,6 +86,12 @@
   .vid video{display:block;width:100%;height:100%;object-fit:cover}
   .vid .loop{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.88);padding:4px 8px;color:#000}
 
+  /* Extra */
+  .extra{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;align-items:end}
+  .extra .vid{aspect-ratio:9/16}
+  .extra-r{display:flex;flex-direction:column;gap:12px}
+  .extra-r .body{font-size:14px;line-height:1.55;color:#1a1a1a;margin:0;max-width:46ch}
+
   /* Usage */
   .usage{margin:0;display:grid;grid-template-columns:180px 1fr;border-top:1px solid var(--rule-soft)}
   .usage dt,.usage dd{padding:11px 0;border-bottom:1px solid var(--rule-soft);margin:0}
@@ -118,6 +124,8 @@
     .rail-t{font-size:26px}
     .heroes{grid-template-columns:1fr;gap:40px}
     .anims{grid-template-columns:1fr;gap:40px}
+    .extra{grid-template-columns:1fr;gap:16px}
+    .extra .vid{max-width:340px}
     .tech{grid-template-columns:1fr 1fr}
     .tech .file{grid-column:1/-1}
     .usage{grid-template-columns:1fr}
@@ -166,6 +174,25 @@
 <section class="block" id="animations">
   <div class="rail"><div class="rail-in"><span class="rail-t">Animations</span><span class="rail-s"><i>MP4</i> — 4 of 4 delivered.</span></div></div>
   <div class="anims" id="animList"></div>
+</section>
+
+<section class="block" id="extra">
+  <div class="rail"><div class="rail-in"><span class="rail-t">Extra</span><span class="rail-s"><i>Social</i> — bonus loop.</span></div></div>
+  <div class="extra">
+    <div class="vid" id="xVid" tabindex="0" role="button" aria-label="Play the black and white selection loop larger">
+      <video src="files/VintageVoice_FedericaGiglio_Selection_BW_9x16.mp4" poster="vid/Selection_BW_9x16.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+      <span class="loop lab">Loop · 4.8 s</span>
+    </div>
+    <div class="extra-r">
+      <div class="hero-cap lab"><span class="num">+</span><span class="t">Selection loop</span><span class="g">Black &amp; white</span><span class="status">● Delivered</span></div>
+      <p class="body">A fast black-and-white flip through the selection from the day, made for Stories and Reels. Shared as an extra, outside the six deliverables in the estimate.</p>
+      <div class="tech lab">
+        <span>Size <b>1080 × 1920 px</b></span><span>Format <b>MP4 · H.264</b></span><span>Length <b>4.8 s loop</b></span>
+        <span class="file">File <b>VintageVoice_FedericaGiglio_Selection_BW_9x16.mp4</b></span>
+      </div>
+      <div class="dl lab"><a class="sq fill" href="files/VintageVoice_FedericaGiglio_Selection_BW_9x16.mp4" download>Download MP4 ↓ <small>6 MB</small></a></div>
+    </div>
+  </div>
 </section>
 
 <section class="block" id="usage">
@@ -256,6 +283,7 @@
   if (!still && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver(es => es.forEach(e => { const v = e.target; e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }), { rootMargin: '100px' });
     alist.querySelectorAll('video').forEach(v => io.observe(v));
+    io.observe(document.querySelector('#xVid video'));
   }
 
   const lb = document.getElementById('lb'), img = document.getElementById('lbImg'), vid = document.getElementById('lbVid');
@@ -267,6 +295,9 @@
     el.onclick = () => open(HEROES[i], el);
     el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(HEROES[i], el); } };
   });
+  const XA = { n: '+', t: 'Selection loop', look: 'Black & white', id: 'Selection_BW_9x16' }, xv = document.getElementById('xVid');
+  xv.onclick = () => openVid(XA, xv);
+  xv.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openVid(XA, xv); } };
   alist.querySelectorAll('.vid').forEach((el, i) => {
     el.onclick = () => openVid(ANIMS[i], el);
     el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openVid(ANIMS[i], el); } };
