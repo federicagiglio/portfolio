@@ -80,21 +80,18 @@
   .sq small{opacity:.6;font-size:9.5px}
 
   /* Animations */
-  .anims{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 18px}
-  .anim{margin:0;display:flex;flex-direction:column;gap:10px}
-  .ph{position:relative;aspect-ratio:4/5;border:1px dashed rgba(10,10,10,.25);display:grid;place-items:center;
-    background:repeating-linear-gradient(135deg,transparent 0 10px,rgba(10,10,10,.035) 10px 11px)}
-  .ph span{background:var(--paper);padding:4px 8px;color:var(--grey)}
-  .anim .cap{display:flex;gap:8px;align-items:baseline;color:var(--grey)}
-  .anim .cap .num{color:#000;font-weight:500}
-  .anim .cap .status{margin-left:auto}
+  .anims{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 28px}
+  .anim{margin:0;display:flex;flex-direction:column;gap:12px}
+  .vid{position:relative;aspect-ratio:16/9;background:#f2f2f2;cursor:zoom-in;overflow:hidden}
+  .vid video{display:block;width:100%;height:100%;object-fit:cover}
+  .vid .loop{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.88);padding:4px 8px;color:#000}
 
   /* Usage */
   .usage{margin:0;display:grid;grid-template-columns:180px 1fr;border-top:1px solid var(--rule-soft)}
   .usage dt,.usage dd{padding:11px 0;border-bottom:1px solid var(--rule-soft);margin:0}
   .usage dt{color:var(--grey)}
   .usage dd{font-size:14px;line-height:1.5;color:#1a1a1a}
-  .notes{margin-top:26px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+  .notes{margin-top:26px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
   .note h3{margin:0 0 6px;font-weight:500;color:#000}
   .note p{margin:0;font-size:13px;line-height:1.55;color:#333}
 
@@ -104,7 +101,8 @@
   /* Viewer */
   .lb{position:fixed;inset:0;z-index:200;background:#000;display:none;align-items:center;justify-content:center;padding:56px 24px 24px}
   .lb.open{display:flex}
-  .lb img{max-width:100%;max-height:100%;display:block}
+  .lb img,.lb video{max-width:100%;max-height:100%;display:block}
+  .lb video{width:100%}
   .lbx{position:absolute;top:10px;left:10px;width:40px;height:40px;display:grid;place-items:center;font-size:22px;color:#fff;border:1px solid rgba(255,255,255,.35)}
   .lbx:hover{background:var(--accent);border-color:var(--accent)}
   .lbn{position:absolute;top:22px;left:64px;color:#9a9a9a}
@@ -119,7 +117,7 @@
     .rail-in{position:static;writing-mode:horizontal-tb;transform:none;justify-content:flex-start;align-items:baseline;flex-wrap:wrap}
     .rail-t{font-size:26px}
     .heroes{grid-template-columns:1fr;gap:40px}
-    .anims{grid-template-columns:1fr 1fr;gap:20px 10px}
+    .anims{grid-template-columns:1fr;gap:40px}
     .tech{grid-template-columns:1fr 1fr}
     .tech .file{grid-column:1/-1}
     .usage{grid-template-columns:1fr}
@@ -136,7 +134,7 @@
 <header class="ptop lab">
   <a class="ptop-l" href="../"><span class="r">●</span><span>Federica Giglio</span><span class="sep">/</span><span class="g">Deliverables</span></a>
   <div class="ptop-c"><b>Vintage Voice</b><span class="sep">·</span><span>Final files</span><span class="sep">·</span><span>08.12.2026</span></div>
-  <div class="ptop-r"><b>2</b> of 6 delivered</div>
+  <div class="ptop-r"><b>6</b> of 6 delivered</div>
 </header>
 
 <section class="cover">
@@ -151,12 +149,12 @@
     </dl>
   </div>
   <div class="cover-r">
-    <p class="body">The final retouched hero images, ready for print and web. Each image comes as a high-resolution TIFF for print and a web JPG for the website and social media. The four animated sequences will appear here as soon as they are finished.</p>
+    <p class="body">The final retouched hero images, ready for print and web. Each image comes as a high-resolution TIFF for print and a web JPG for the website and social media. The four animated loops come as MP4 files for the website and social media.</p>
     <dl class="spec lab">
       <div><dt>Client</dt><dd>Vintage Voice</dd></div>
       <div><dt>Reference</dt><dd>Est-001 Rev. 1</dd></div>
       <div><dt>Delivered</dt><dd>08.12.2026</dd></div>
-      <div><dt>Files</dt><dd>2 of 6</dd></div>
+      <div><dt>Files</dt><dd>6 of 6</dd></div>
     </dl>
   </div>
 </section>
@@ -167,13 +165,8 @@
 </section>
 
 <section class="block" id="animations">
-  <div class="rail"><div class="rail-in"><span class="rail-t">Animations</span><span class="rail-s"><i>MP4</i> — 0 of 4, in progress.</span></div></div>
-  <div class="anims">
-    <figure class="anim"><div class="ph"><span class="lab">In progress</span></div><figcaption class="cap lab"><span class="num">03</span><span>Animation 01</span><span class="status">MP4</span></figcaption></figure>
-    <figure class="anim"><div class="ph"><span class="lab">In progress</span></div><figcaption class="cap lab"><span class="num">04</span><span>Animation 02</span><span class="status">MP4</span></figcaption></figure>
-    <figure class="anim"><div class="ph"><span class="lab">In progress</span></div><figcaption class="cap lab"><span class="num">05</span><span>Animation 03</span><span class="status">MP4</span></figcaption></figure>
-    <figure class="anim"><div class="ph"><span class="lab">In progress</span></div><figcaption class="cap lab"><span class="num">06</span><span>Animation 04</span><span class="status">MP4</span></figcaption></figure>
-  </div>
+  <div class="rail"><div class="rail-in"><span class="rail-t">Animations</span><span class="rail-s"><i>MP4</i> — 4 of 4 delivered.</span></div></div>
+  <div class="anims" id="animList"></div>
 </section>
 
 <section class="block" id="usage">
@@ -191,6 +184,7 @@
     <div class="notes">
       <div class="note"><h3 class="lab">For print</h3><p>Use the TIFF. It is 2700 × 3600 px — 9 × 12 in at 300 dpi — 16-bit, flattened, in the Display P3 colour space. Ask your printer to convert it to their CMYK profile.</p></div>
       <div class="note"><h3 class="lab">For web &amp; social</h3><p>Use the web JPG: 2400 px on the long side, converted to sRGB so the colours look the same in every browser and app.</p></div>
+      <div class="note"><h3 class="lab">Animations</h3><p>MP4, 1920 × 1080, H.264. Each is a short loop: set it to autoplay, muted and looping, to use it like a GIF.</p></div>
       <div class="note"><h3 class="lab">Questions</h3><p>The license terms in the signed estimate apply. For revisions or other sizes, contact Federica directly.</p></div>
     </div>
   </div>
@@ -202,10 +196,11 @@
   <div class="bot-r">© 2027 Federica Giglio</div>
 </footer>
 
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer">
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Viewer">
   <button class="lbx" id="lbX" aria-label="Close">✕</button>
   <span class="lbn lab" id="lbN"></span>
   <img id="lbImg" alt="">
+  <video id="lbVid" controls loop playsinline hidden></video>
 </div>
 
 <script>
@@ -234,13 +229,48 @@
     list.appendChild(f);
   });
 
-  const lb = document.getElementById('lb'), img = document.getElementById('lbImg');
+  const ANIMS = [
+    { n: '03', look: 'Look 01', t: 'Animation 01', id: 'Look01_Anim01', sec: 2.5, mb: 4.8 },
+    { n: '04', look: 'Look 01', t: 'Animation 02', id: 'Look01_Anim02', sec: 2.1, mb: 2.5 },
+    { n: '05', look: 'Look 03', t: 'Animation 03', id: 'Look03_Anim01', sec: 2.5, mb: 3.3 },
+    { n: '06', look: 'Look 03', t: 'Animation 04', id: 'Look03_Anim02', sec: 2.6, mb: 4.3 },
+  ];
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const alist = document.getElementById('animList');
+  ANIMS.forEach(a => {
+    const file = `VintageVoice_FedericaGiglio_${a.id}.mp4`;
+    const f = document.createElement('figure'); f.className = 'anim';
+    f.innerHTML = `
+      <div class="vid" tabindex="0" role="button" aria-label="Play ${a.t}, ${a.look}, larger">
+        <video src="vid/${a.id}.mp4" poster="vid/${a.id}.jpg" muted loop playsinline preload="metadata" ${still ? '' : 'autoplay'} aria-hidden="true"></video>
+        <span class="loop lab">Loop · ${a.sec} s</span>
+      </div>
+      <div class="hero-cap lab"><span class="num">${a.n}</span><span class="t">${a.t}</span><span class="g">${a.look}</span><span class="status">● Delivered</span></div>
+      <div class="tech lab">
+        <span>Size <b>1920 × 1080 px</b></span><span>Format <b>MP4 · H.264</b></span><span>Length <b>${a.sec} s loop</b></span>
+        <span class="file">File <b>${file}</b></span>
+      </div>
+      <div class="dl lab"><a class="sq fill" href="files/${file}" download>Download MP4 ↓ <small>${a.mb} MB</small></a></div>`;
+    alist.appendChild(f);
+  });
+  // Only play the loops that are on screen.
+  if (!still && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { const v = e.target; e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }), { rootMargin: '100px' });
+    alist.querySelectorAll('video').forEach(v => io.observe(v));
+  }
+
+  const lb = document.getElementById('lb'), img = document.getElementById('lbImg'), vid = document.getElementById('lbVid');
   let opener = null;
-  function open(h, el) { opener = el; img.src = `files/${h.file}_web.jpg`; img.alt = `${h.look}, full view`; document.getElementById('lbN').textContent = `${h.n} · ${h.look}`; lb.classList.add('open'); document.body.style.overflow = 'hidden'; document.getElementById('lbX').focus(); }
-  function close() { lb.classList.remove('open'); document.body.style.overflow = ''; opener && opener.focus(); }
+  function open(h, el) { opener = el; vid.hidden = true; img.hidden = false; img.src = `files/${h.file}_web.jpg`; img.alt = `${h.look}, full view`; document.getElementById('lbN').textContent = `${h.n} · ${h.look}`; lb.classList.add('open'); document.body.style.overflow = 'hidden'; document.getElementById('lbX').focus(); }
+  function openVid(a, el) { opener = el; img.hidden = true; img.removeAttribute('src'); vid.hidden = false; vid.src = `files/VintageVoice_FedericaGiglio_${a.id}.mp4`; vid.muted = true; vid.play().catch(() => {}); document.getElementById('lbN').textContent = `${a.n} · ${a.t} · ${a.look}`; lb.classList.add('open'); document.body.style.overflow = 'hidden'; document.getElementById('lbX').focus(); }
+  function close() { vid.pause(); vid.removeAttribute('src'); vid.load(); lb.classList.remove('open'); document.body.style.overflow = ''; opener && opener.focus(); }
   list.querySelectorAll('.hero-img').forEach((el, i) => {
     el.onclick = () => open(HEROES[i], el);
     el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(HEROES[i], el); } };
+  });
+  alist.querySelectorAll('.vid').forEach((el, i) => {
+    el.onclick = () => openVid(ANIMS[i], el);
+    el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openVid(ANIMS[i], el); } };
   });
   document.getElementById('lbX').onclick = close;
   lb.onclick = e => { if (e.target === lb) close(); };
