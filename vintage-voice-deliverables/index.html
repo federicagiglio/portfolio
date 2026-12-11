@@ -87,7 +87,6 @@
   .vid .loop{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.88);padding:4px 8px;color:#000}
 
   /* Extra */
-  .sm .vid{aspect-ratio:4/5}
 
   /* Usage */
   .usage{margin:0;display:grid;grid-template-columns:180px 1fr;border-top:1px solid var(--rule-soft)}
@@ -195,11 +194,6 @@
 <section class="block" id="animations">
   <div class="rail"><div class="rail-in"><span class="rail-t">Animations</span><span class="rail-s"><i>MP4</i> — 4 of 4 delivered.</span></div></div>
   <div class="anims" id="animList"></div>
-</section>
-
-<section class="block" id="extra">
-  <div class="rail"><div class="rail-in"><span class="rail-t">Extra</span><span class="rail-s"><i>Stop motion</i> — one loop per look.</span></div></div>
-  <div class="anims sm" id="smList"></div>
 </section>
 
 <section class="block" id="usage">
@@ -312,32 +306,10 @@
       <div class="dl lab"><a class="sq fill" href="files/${file}" download>Download MP4 ↓ <small>${a.mb} MB</small></a></div>`;
     alist.appendChild(f);
   });
-  const SM = [
-    { n: '+', look: 'Look 02', t: 'Stop motion', id: 'Look02_StopMotion', sec: 3.0, mb: 3.2, shots: 13 },
-    { n: '+', look: 'Look 03', t: 'Stop motion', id: 'Look03_StopMotion', sec: 3.3, mb: 3.5, shots: 14 },
-  ];
-  const smList = document.getElementById('smList');
-  SM.forEach(a => {
-    const file = `VintageVoice_FedericaGiglio_${a.id}.mp4`;
-    const f = document.createElement('figure'); f.className = 'anim';
-    f.innerHTML = `
-      <div class="vid" tabindex="0" role="button" aria-label="Play ${a.look} stop motion larger">
-        <video src="files/${file}" poster="vid/${a.id}.jpg" muted loop playsinline preload="metadata" ${still ? '' : 'autoplay'} aria-hidden="true"></video>
-        <span class="loop lab">Loop · ${a.sec} s</span>
-      </div>
-      <div class="hero-cap lab"><span class="num">${a.n}</span><span class="t">${a.t}</span><span class="g">${a.look}</span><span class="status">● Extra</span></div>
-      <div class="tech lab">
-        <span>Size <b>1080 × 1350 px</b></span><span>Format <b>MP4 · H.264</b></span><span>Made of <b>${a.shots} frames</b></span>
-        <span class="file">File <b>${file}</b></span>
-      </div>
-      <div class="dl lab"><a class="sq fill" href="files/${file}" download>Download MP4 ↓ <small>${a.mb} MB</small></a></div>`;
-    smList.appendChild(f);
-  });
   // Only play the loops that are on screen.
   if (!still && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver(es => es.forEach(e => { const v = e.target; e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }), { rootMargin: '100px' });
     alist.querySelectorAll('video').forEach(v => io.observe(v));
-    document.querySelectorAll('#smList video').forEach(v => io.observe(v));
   }
 
   const lb = document.getElementById('lb'), img = document.getElementById('lbImg'), vid = document.getElementById('lbVid');
@@ -348,10 +320,6 @@
   list.querySelectorAll('.hero-img').forEach((el, i) => {
     el.onclick = () => open(HEROES[i], el);
     el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(HEROES[i], el); } };
-  });
-  smList.querySelectorAll('.vid').forEach((el, i) => {
-    el.onclick = () => openVid(SM[i], el);
-    el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openVid(SM[i], el); } };
   });
   alist.querySelectorAll('.vid').forEach((el, i) => {
     el.onclick = () => openVid(ANIMS[i], el);
