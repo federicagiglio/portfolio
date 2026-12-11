@@ -215,8 +215,8 @@
       <dt class="lab">AI</dt><dd>The images may not be used to train artificial intelligence or machine-learning systems.</dd>
     </dl>
     <div class="notes">
-      <div class="note"><h3 class="lab">For print</h3><p>Use the TIFF. It is 2700 × 3600 px — 9 × 12 in at 300 dpi — 16-bit, flattened, in the Display P3 colour space. Ask your printer to convert it to their CMYK profile.</p></div>
-      <div class="note"><h3 class="lab">For web &amp; social</h3><p>Use the web JPG: 2400 px on the long side, converted to sRGB so the colours look the same in every browser and app.</p></div>
+      <div class="note"><h3 class="lab">For print</h3><p>Use the TIFF. It is 2700 × 3600 px — 9 × 12 in at 300 dpi — 16-bit, flattened, in the sRGB colour space. Ask your printer to convert it to their CMYK profile.</p></div>
+      <div class="note"><h3 class="lab">For web &amp; social</h3><p>Use the web JPG: 2400 px on the long side, in sRGB, the same colour space as the TIFF.</p></div>
       <div class="note"><h3 class="lab">Animations</h3><p>MP4, 1920 × 1080, H.264. Each is a short loop: set it to autoplay, muted and looping, to use it like a GIF.</p></div>
       <div class="note"><h3 class="lab">Questions</h3><p>The license terms in the signed estimate apply. For revisions or other sizes, contact Federica directly.</p></div>
     </div>
@@ -268,8 +268,8 @@
   const LOCAL = location.protocol === 'file:';
   const RAW = LOCAL ? '' : 'https://raw.githubusercontent.com/federicagiglio/portfolio/main/vintage-voice-deliverables/';
   const HEROES = [
-    { n: '01', look: 'Look 02', file: 'VintageVoice_FedericaGiglio_Look02', img: 'img/Look02.jpg', tifMB: 72.8, jpgMB: 1.1 },
-    { n: '02', look: 'Look 03', file: 'VintageVoice_FedericaGiglio_Look03', img: 'img/Look03.jpg', tifMB: 71.8, jpgMB: 1.0 },
+    { n: '01', look: 'Look 02', file: 'VintageVoice_FedericaGiglio_Look02', img: 'img/Look02.jpg', tifMB: 75.4, jpgMB: 1.1 },
+    { n: '02', look: 'Look 03', file: 'VintageVoice_FedericaGiglio_Look03', img: 'img/Look03.jpg', tifMB: 75.6, jpgMB: 1.0 },
   ];
   const list = document.getElementById('heroList');
   HEROES.forEach(h => {
@@ -279,7 +279,7 @@
       <div class="hero-cap lab"><span class="num">${h.n}</span><span class="t">${h.look}</span><span class="g">Hero image</span><span class="status">● Delivered</span></div>
       <div class="tech lab">
         <span>Size <b>2700 × 3600 px</b></span><span>Print <b>9 × 12 in · 300 dpi</b></span><span>Depth <b>16-bit</b></span>
-        <span>Colour <b>Display P3</b></span><span>Layers <b>Flattened</b></span><span class="file">File <b>${h.file}.tif</b></span>
+        <span>Colour <b>sRGB</b></span><span>Layers <b>Flattened</b></span><span class="file">File <b>${h.file}.tif</b></span>
       </div>
       <div class="dl lab">
         <a class="sq fill" href="${RAW}files/${h.file}.tif" download>Download TIFF ↓ <small>${h.tifMB} MB</small></a>
